@@ -1,0 +1,28 @@
+{
+  "_three-core-Dca9aVqF.js": {
+    "file": "assets/three-core-Dca9aVqF.js",
+    "name": "three-core"
+  },
+  "index.html": {
+    "file": "assets/index-DrEH5iXy.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/arenaView.ts"
+    ],
+    "css": [
+      "assets/index-B6XeFp6z.css"
+    ]
+  },
+  "src/arenaView.ts": {
+    "file": "assets/arenaView-DqaxnTSA.js",
+    "name": "arenaView",
+    "src": "src/arenaView.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three-core-Dca9aVqF.js",
+      "index.html"
+    ]
+  }
+}
