@@ -3,209 +3,166 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f6f0">
-  <meta name="description" content="浮光集，收录浏览器游戏、实用工具与网页实验。">
-  <title>浮光集 · Glimmer</title>
+  <meta name="theme-color" content="#fffaf1">
+  <meta name="description" content="浮光集，小朋友做的网页游戏展。挑个喜欢的游戏，点开就能玩。">
+  <title>浮光集 · 小朋友的游戏展</title>
   <link rel="stylesheet" href="style.css">
   <script src="browse.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#catalog">跳到全部站点</a>
+  <a class="skip" href="#catalog">跳到全部游戏</a>
   <header class="topbar wrapper" id="top">
     <a class="brand" href="#top" aria-label="浮光集首页">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span lang="en">Glimmer</span>
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>浮光集</span>
     </a>
     <nav aria-label="主导航">
-      <a class="nav-directory" href="#catalog">全部站点</a>
-      <a class="github-link" href="https://github.com/youlinh" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="#catalog">全部游戏 <span aria-hidden="true">↓</span></a>
     </nav>
   </header>
 
   <main class="wrapper">
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
-        <h1 id="page-title">浮光<span>集</span></h1>
-        <p class="hero-intro">浏览器游戏、实用工具与网页实验。</p>
-        <a class="hero-button" href="#catalog">浏览全部站点 <span aria-hidden="true">↓</span></a>
+        <h1 id="page-title">小朋友的<span>游戏展</span></h1>
+        <p>这些游戏都是小朋友做的。<br>选一个你喜欢的，点「开始玩」！</p>
+        <a class="hero-button" href="#catalog">去挑游戏 <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="showcase" role="group" aria-label="精选站点">
-        <a class="hero-feature hero-feature-main" href="https://youlinh.github.io/exfil-frontline/" target="_blank" rel="noopener noreferrer">
-          <img src="assets/frontline-hero.webp" alt="" fetchpriority="high" width="830" height="480">
-          <span class="feature-caption">
-            <span><strong>撤离前线</strong><small lang="en">EXFIL FRONTLINE</small></span>
-            <span class="feature-arrow" aria-hidden="true">↗</span>
-          </span>
-        </a>
-        <a class="hero-feature hero-feature-digit" href="https://youlinh.github.io/digit-adventure/" target="_blank" rel="noopener noreferrer">
-          <img src="assets/digit-adventure.webp" alt="" width="768" height="432">
-          <span class="feature-caption">
-            <strong>数字奇遇</strong><span class="feature-arrow" aria-hidden="true">↗</span>
-          </span>
-        </a>
-        <a class="hero-feature hero-feature-statue" href="https://youlinh.github.io/statue-guardians-3d/" target="_blank" rel="noopener noreferrer">
-          <img src="assets/statue-guardians-3d.webp" alt="" width="768" height="432">
-          <span class="feature-caption">
-            <strong>雕像守卫</strong><span class="feature-arrow" aria-hidden="true">↗</span>
-          </span>
-        </a>
-      </div>
+      <a class="hero-preview" href="https://youlinh.github.io/digit-adventure/" target="_blank" rel="noopener noreferrer">
+        <img src="assets/digit-adventure.webp" alt="" width="768" height="432" fetchpriority="high">
+        <span class="preview-caption">数字奇遇 <span aria-hidden="true">↗</span></span>
+      </a>
     </section>
 
     <section class="catalog" id="catalog" aria-labelledby="catalog-title">
       <div class="catalog-head">
         <div>
-          <h2 id="catalog-title">全部站点</h2>
-          <p class="result-count" id="result-count" role="status" aria-live="polite">共 11 个站点</p>
+          <h2 id="catalog-title">全部游戏</h2>
+          <p class="result-count" id="result-count" role="status" aria-live="polite">一共有 9 个游戏</p>
         </div>
         <div class="search" id="search" hidden>
-          <label class="sr-only" for="site-search">搜索站点</label>
-          <span class="search-icon" aria-hidden="true"></span>
-          <input id="site-search" type="search" placeholder="搜索站点…" autocomplete="off">
+          <label class="sr-only" for="site-search">找游戏</label>
+          <input id="site-search" type="search" placeholder="输入游戏名字" autocomplete="off">
         </div>
       </div>
-      <div class="filters" id="filters" role="group" aria-label="站点分类" hidden>
+      <div class="filters" id="filters" role="group" aria-label="游戏分类" hidden>
         <button type="button" data-filter="all" aria-pressed="true">全部</button>
-        <button type="button" data-filter="action" aria-pressed="false">动作与策略</button>
-        <button type="button" data-filter="puzzle" aria-pressed="false">益智闯关</button>
-        <button type="button" data-filter="tool" aria-pressed="false">工具与实验</button>
+        <button type="button" data-filter="puzzle" aria-pressed="false">动脑闯关</button>
+        <button type="button" data-filter="adventure" aria-pressed="false">动作冒险</button>
+        <button type="button" data-filter="strategy" aria-pressed="false">带队作战</button>
       </div>
 
       <ul class="site-grid" id="sites">
-        <li data-category="action" data-keywords="astral-armor 卡牌 合成 闯关 巨人 格斗">
-          <a class="site-card" href="./astral-armor/" target="_blank" rel="noopener noreferrer" aria-labelledby="astral-title">
-            <div class="card-cover"><img src="astral-armor/art/hero.webp" alt="" width="1536" height="1024"></div>
-            <div class="card-copy">
-              <span class="category">卡牌与 3D 格斗</span>
-              <h3 id="astral-title">星铠纪元</h3>
-              <p>收集星铠卡牌，编队挑战四大战区 400 关，或进入 3D 竞技场。</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li data-category="action" data-keywords="fireteam-coop 射击同玩 空降 AI 小队">
-          <a class="site-card" href="https://youlinh.github.io/fireteam-coop/" target="_blank" rel="noopener noreferrer" aria-labelledby="fireteam-title">
-            <div class="card-cover"><img src="assets/fireteam-coop.webp" alt="" width="768" height="432"></div>
-            <div class="card-copy">
-              <span class="category">3D 射击</span>
-              <h3 id="fireteam-title">并肩行动</h3>
-              <p>和 AI 小队空降五个战区，搜集装备、营救市民，挑战 155 关。</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li data-category="action" data-keywords="command-lake 湖区 动物机甲 生存">
-          <a class="site-card" href="https://youlinh.github.io/command-lake/" target="_blank" rel="noopener noreferrer" aria-labelledby="command-lake-title">
-            <div class="card-cover"><img src="assets/command-lake.webp" alt="" width="1280" height="800"></div>
-            <div class="card-copy">
-              <span class="category">3D 生存</span>
-              <h3 id="command-lake-title">指挥湖</h3>
-              <p>从橘猫开局，在湖畔采集和建造，挑战 AI 并解锁动物机甲。</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li data-category="action" data-keywords="exfil-frontline">
-          <a class="site-card" href="https://youlinh.github.io/exfil-frontline/" target="_blank" rel="noopener noreferrer" aria-labelledby="exfil-title">
-            <div class="card-cover cover-exfil"><img src="assets/exfil-frontline.webp" alt="" width="768" height="432"></div>
-            <div class="card-copy">
-              <span class="category">3D 射击</span>
-              <h3 id="exfil-title">撤离前线</h3>
-              <p>进入战区搜索物资，交火后寻找撤离点。</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li data-category="action" data-keywords="core-frontier">
-          <a class="site-card" href="https://youlinh.github.io/core-frontier/" target="_blank" rel="noopener noreferrer" aria-labelledby="core-title">
-            <div class="card-cover cover-core"><img src="assets/core-frontier.webp" alt="" width="768" height="432"></div>
-            <div class="card-copy">
-              <span class="category">3D 射击</span>
-              <h3 id="core-title">核心防线 · 合成战场</h3>
-              <p>合成武器，抵御敌人，守住三道核心防线。</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li data-category="action" data-keywords="statue-guardians-3d">
-          <a class="site-card" href="https://youlinh.github.io/statue-guardians-3d/" target="_blank" rel="noopener noreferrer" aria-labelledby="statue-title">
-            <div class="card-cover cover-statue"><img src="assets/statue-guardians-3d.webp" alt="" width="768" height="432"></div>
-            <div class="card-copy">
-              <span class="category">3D 策略</span>
-              <h3 id="statue-title">雕像守卫 · 元素军团 3D</h3>
-              <p>采矿、招募和升级，指挥火柴人军团远征。</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
         <li data-category="puzzle" data-keywords="digit-adventure">
-          <a class="site-card" href="https://youlinh.github.io/digit-adventure/" target="_blank" rel="noopener noreferrer" aria-labelledby="digit-title">
-            <div class="card-cover cover-digit"><img src="assets/digit-adventure.webp" alt="" loading="lazy" width="768" height="432"></div>
+          <a class="site-card" href="https://youlinh.github.io/digit-adventure/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-digit-adventure digit-title">
+            <div class="card-cover"><img src="assets/digit-adventure.webp" alt="" width="768" height="432"></div>
             <div class="card-copy">
-              <span class="category">算术闯关</span>
+              <span class="category">动脑闯关</span>
               <h3 id="digit-title">数字奇遇</h3>
-              <p>跟着历史人物走棋，收集数字牌，用算式打开宝箱。</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
+              <p>算一算，帮历史人物打开宝箱。</p>
+              <span class="play" id="play-digit-adventure">开始玩 <span aria-hidden="true">▶</span></span>
             </div>
           </a>
         </li>
         <li data-category="puzzle" data-keywords="qinglong-puzzle">
-          <a class="site-card" href="https://youlinh.github.io/qinglong-puzzle/" target="_blank" rel="noopener noreferrer" aria-labelledby="qinglong-title">
-            <div class="card-cover cover-qinglong"><img src="assets/qinglong-puzzle.webp" alt="" loading="lazy" width="768" height="432"></div>
+          <a class="site-card" href="https://youlinh.github.io/qinglong-puzzle/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-qinglong-puzzle qinglong-title">
+            <div class="card-cover"><img src="assets/qinglong-puzzle.webp" alt="" width="768" height="432"></div>
             <div class="card-copy">
-              <span class="category">数字策略</span>
+              <span class="category">动脑闯关</span>
               <h3 id="qinglong-title">青龙闯关</h3>
-              <p>抽闸、比较战力、利用道具倍增，解开六道关卡。</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
+              <p>算战力、选道具，闯过六关。</p>
+              <span class="play" id="play-qinglong-puzzle">开始玩 <span aria-hidden="true">▶</span></span>
             </div>
           </a>
         </li>
-        <li data-category="action" data-keywords="oh-attack">
-          <a class="site-card" href="https://youlinh.github.io/oh-attack/" target="_blank" rel="noopener noreferrer" aria-labelledby="oh-title">
-            <div class="card-cover cover-oh"><img src="assets/oh-attack.webp" alt="" loading="lazy" width="768" height="432"></div>
+        <li data-category="adventure" data-keywords="command-lake 湖区 动物机甲 生存">
+          <a class="site-card" href="https://youlinh.github.io/command-lake/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-command-lake command-lake-title">
+            <div class="card-cover"><img src="assets/command-lake.webp" alt="" width="1280" height="800"></div>
             <div class="card-copy">
-              <span class="category">网页游戏</span>
+              <span class="category">动作冒险</span>
+              <h3 id="command-lake-title">指挥湖</h3>
+              <p>变成小橘猫，在湖边收集材料、盖基地。</p>
+              <span class="play" id="play-command-lake">开始玩 <span aria-hidden="true">▶</span></span>
+            </div>
+          </a>
+        </li>
+        <li data-category="strategy" data-keywords="statue-guardians-3d">
+          <a class="site-card" href="https://youlinh.github.io/statue-guardians-3d/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-statue-guardians-3d statue-title">
+            <div class="card-cover"><img src="assets/statue-guardians-3d.webp" alt="" loading="lazy" width="768" height="432"></div>
+            <div class="card-copy">
+              <span class="category">带队作战</span>
+              <h3 id="statue-title">雕像守卫 · 元素军团 3D</h3>
+              <p>采矿、招兵，带火柴人军团出发。</p>
+              <span class="play" id="play-statue-guardians-3d">开始玩 <span aria-hidden="true">▶</span></span>
+            </div>
+          </a>
+        </li>
+        <li data-category="strategy" data-keywords="astral-armor 卡牌 合成 闯关 巨人 格斗">
+          <a class="site-card" href="https://youlinh.github.io/astral-armor/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-astral-armor astral-title">
+            <div class="card-cover"><img src="astral-armor/art/hero.webp" alt="" loading="lazy" width="1536" height="1024"></div>
+            <div class="card-copy">
+              <span class="category">带队作战</span>
+              <h3 id="astral-title">星铠纪元</h3>
+              <p>收集星铠卡牌，组队闯关，挑战 3D 竞技场。</p>
+              <span class="play" id="play-astral-armor">开始玩 <span aria-hidden="true">▶</span></span>
+            </div>
+          </a>
+        </li>
+        <li data-category="adventure" data-keywords="fireteam-coop 射击同玩 空降 AI 小队">
+          <a class="site-card" href="https://youlinh.github.io/fireteam-coop/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-fireteam-coop fireteam-title">
+            <div class="card-cover"><img src="assets/fireteam-coop.webp" alt="" loading="lazy" width="768" height="432"></div>
+            <div class="card-copy">
+              <span class="category">动作冒险</span>
+              <h3 id="fireteam-title">并肩行动</h3>
+              <p>和电脑队友找装备、救市民。</p>
+              <span class="play" id="play-fireteam-coop">开始玩 <span aria-hidden="true">▶</span></span>
+            </div>
+          </a>
+        </li>
+        <li data-category="adventure" data-keywords="exfil-frontline">
+          <a class="site-card" href="https://youlinh.github.io/exfil-frontline/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-exfil-frontline exfil-title">
+            <div class="card-cover"><img src="assets/exfil-frontline.webp" alt="" loading="lazy" width="768" height="432"></div>
+            <div class="card-copy">
+              <span class="category">动作冒险</span>
+              <h3 id="exfil-title">撤离前线</h3>
+              <p>找到物资，赶到撤离点。</p>
+              <span class="play" id="play-exfil-frontline">开始玩 <span aria-hidden="true">▶</span></span>
+            </div>
+          </a>
+        </li>
+        <li data-category="adventure" data-keywords="core-frontier">
+          <a class="site-card" href="https://youlinh.github.io/core-frontier/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-core-frontier core-title">
+            <div class="card-cover"><img src="assets/core-frontier.webp" alt="" loading="lazy" width="768" height="432"></div>
+            <div class="card-copy">
+              <span class="category">动作冒险</span>
+              <h3 id="core-title">核心防线 · 合成战场</h3>
+              <p>合成新武器，守住三道防线。</p>
+              <span class="play" id="play-core-frontier">开始玩 <span aria-hidden="true">▶</span></span>
+            </div>
+          </a>
+        </li>
+        <li data-category="strategy" data-keywords="oh-attack">
+          <a class="site-card" href="https://youlinh.github.io/oh-attack/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-oh-attack oh-title">
+            <div class="card-cover"><img src="assets/oh-attack.webp" alt="" loading="lazy" width="768" height="432"></div>
+            <div class="card-copy">
+              <span class="category">带队作战</span>
               <h3 id="oh-title">Oh！进攻吧</h3>
-              <p>招募不同兵种，指挥部队出击或撤回基地。</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li data-category="tool" data-keywords="srcb">
-          <a class="site-card" href="https://youlinh.github.io/srcb/" target="_blank" rel="noopener noreferrer" aria-labelledby="srcb-title">
-            <div class="card-cover text-cover calendar-cover" aria-hidden="true">
-              <div class="calendar-art"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            </div>
-            <div class="card-copy">
-              <span class="category">管理工具</span>
-              <h3 id="srcb-title">智能调休管理系统</h3>
-              <p>调休管理的网页入口。</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li data-category="tool" data-keywords="test">
-          <a class="site-card" href="https://youlinh.github.io/Test/" target="_blank" rel="noopener noreferrer" aria-labelledby="test-title">
-            <div class="card-cover text-cover test-cover" aria-hidden="true"><span>&lt;/&gt;</span></div>
-            <div class="card-copy">
-              <span class="category">实验页面</span>
-              <h3 id="test-title">Test</h3>
-              <p>GitHub Pages 测试站点。</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
+              <p>招募不同兵种，指挥小队出击。</p>
+              <span class="play" id="play-oh-attack">开始玩 <span aria-hidden="true">▶</span></span>
             </div>
           </a>
         </li>
       </ul>
       <div class="empty" id="empty" hidden>
-        <p>未找到匹配的站点。</p>
-        <button type="button" id="clear-filters">清除筛选</button>
+        <p>没找到这个游戏。换个名字试试？</p>
+        <button type="button" id="clear-filters">看看全部游戏</button>
       </div>
     </section>
   </main>
 
   <footer class="footer wrapper">
-    <span>浮光集 <span class="footer-divider">/</span> GitHub Pages</span>
-    <a href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
+    <a href="https://github.com/youlinh" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
   </footer>
 </body>
 </html>

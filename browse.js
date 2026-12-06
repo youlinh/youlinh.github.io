@@ -27,8 +27,8 @@ function updateResults() {
   }
 
   count.textContent = visible === cards.length
-    ? `共 ${cards.length} 个站点`
-    : `显示 ${visible} 个站点，共 ${cards.length} 个`;
+    ? `一共有 ${cards.length} 个游戏`
+    : `找到 ${visible} 个游戏`;
   empty.hidden = visible !== 0;
 }
 
