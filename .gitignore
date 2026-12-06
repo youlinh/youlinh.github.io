@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-pages/
+/generated_images/
+/library-files/
+/scratch/
+/shared/
+.env.local
+.env.*.local
