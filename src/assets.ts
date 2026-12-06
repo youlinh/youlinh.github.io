@@ -1,3 +1,3 @@
 export function artwork(name: string) {
-  return import.meta.env.BASE_URL + 'art/' + name + '.webp'
+  return new URL(import.meta.env.BASE_URL + 'art/' + name + '.webp', document.baseURI).href
 }
