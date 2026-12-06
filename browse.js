@@ -2,7 +2,7 @@ const cards = [...document.querySelectorAll("#sites > li")];
 const filters = document.querySelector("#filters");
 const buttons = [...filters.querySelectorAll("button")];
 const search = document.querySelector("#site-search");
-const count = document.querySelector("#result-count");
+const count = document.querySelector("#game-count");
 const empty = document.querySelector("#empty");
 let category = "all";
 
@@ -10,10 +10,14 @@ function normalize(text) {
   return text.normalize("NFKC").toLowerCase();
 }
 
-const catalog = cards.map((card) => ({
-  card,
-  content: normalize(`${card.textContent} ${card.dataset.keywords}`),
-}));
+const catalog = cards.map((card) => {
+  const text = card.cloneNode(true);
+  text.querySelectorAll("rt").forEach((reading) => reading.remove());
+  return {
+    card,
+    content: normalize(`${text.textContent} ${card.dataset.keywords}`),
+  };
+});
 
 function updateResults() {
   const query = normalize(search.value).trim().split(/\s+/).filter(Boolean);
@@ -26,9 +30,7 @@ function updateResults() {
     visible += Number(!card.hidden);
   }
 
-  count.textContent = visible === cards.length
-    ? `一共有 ${cards.length} 个游戏`
-    : `找到 ${visible} 个游戏`;
+  count.textContent = visible;
   empty.hidden = visible !== 0;
 }
 
