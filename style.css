@@ -140,6 +140,7 @@ rt {
 .card-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 15px; }
 .category { padding: 3px 8px; border-radius: 7px; background: #f1e9ff; color: #5a3896; font-size: 13px; font-weight: 750; }
 [data-category="puzzle"] .category { background: #ffedbe; color: #705013; }
+[data-category="relax"] .category { background: #ffe2ed; color: #902751; }
 [data-category="strategy"] .category { background: #e1f2d6; color: #355b3b; }
 .card-copy h3 { margin: 8px 0 5px; font-size: clamp(19px, 1.8vw, 23px); letter-spacing: -.025em; line-height: 1.35; }
 .card-copy p { margin: 0 0 15px; color: var(--muted); font-size: 17px; line-height: 1.75; }
@@ -179,6 +180,7 @@ rt {
 @media (max-width: 450px) {
   .brand { font-size: 20px; }
   .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters [data-filter="all"] { grid-column: 1 / -1; }
   .site-grid { grid-template-columns: 1fr; }
   .card-copy { padding: 14px; }
 }
