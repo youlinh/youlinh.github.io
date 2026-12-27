@@ -96,6 +96,23 @@ list.addEventListener("touchstart", () => {
 list.addEventListener("touchend", settleSwipe, { passive: true });
 list.addEventListener("touchcancel", settleSwipe, { passive: true });
 list.addEventListener("scroll", trackPosition, { passive: true });
+
+// A fling can consume the next click. Keep stationary taps on the fixed
+// controls responsive without overriding native scrolling or game links.
+for (const button of document.querySelectorAll(".mobile-tools button, .filters button, .feed-bar button")) {
+  let start;
+  button.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 && findGame.offsetWidth ? event.touches[0] : null;
+  }, { passive: true });
+  button.addEventListener("touchend", event => {
+    if (!start || !event.cancelable || event.touches.length || event.changedTouches.length !== 1) return;
+    const end = event.changedTouches[0];
+    if (end.identifier !== start.identifier || Math.hypot(end.clientX - start.clientX, end.clientY - start.clientY) > 10) return;
+    event.preventDefault();
+    button.click();
+  });
+}
+
 document.querySelector(".brand").addEventListener("click", () => { list.scrollTop = 0; });
 previous.addEventListener("click", () => scrollList(visibleCards[position - 1].offsetTop));
 next.addEventListener("click", () => scrollList(visibleCards[position + 1].offsetTop));
