@@ -18,6 +18,7 @@ let category = "all";
 let visibleCards = [];
 let position = 0;
 let snapTimer;
+let swipe;
 
 function normalize(text) {
   return text.normalize("NFKC").toLowerCase();
@@ -53,6 +54,7 @@ function updateResults() {
 
 function setPosition(index) {
   position = index;
+  window.setPoster?.(visibleCards[position]);
   current.textContent = position + 1;
   previous.disabled = position === 0;
   next.disabled = position + 1 >= visibleCards.length;
@@ -89,12 +91,32 @@ function settleSwipe() {
   }, 150);
 }
 
-list.addEventListener("touchstart", () => {
+list.addEventListener("touchstart", event => {
   clearTimeout(snapTimer);
   snapTimer = undefined;
+  const card = visibleCards[position];
+  swipe = !document.body.classList.contains("overview") && event.touches.length === 1 &&
+    card?.offsetHeight <= list.clientHeight + 1 && Math.abs(card.offsetTop - list.scrollTop) < 2
+    ? { start: event.touches[0], index: position } : null;
 }, { passive: true });
-list.addEventListener("touchend", settleSwipe, { passive: true });
-list.addEventListener("touchcancel", settleSwipe, { passive: true });
+list.addEventListener("touchend", event => {
+  const origin = swipe;
+  swipe = null;
+  settleSwipe();
+  if (!origin || event.touches.length || event.changedTouches.length !== 1) return;
+  const end = event.changedTouches[0];
+  const distance = origin.start.clientY - end.clientY;
+  // On a full-height poster a comfortable thumb swipe may cover less than
+  // half the screen. Finish that gesture on the next poster, not the first.
+  if (Math.abs(distance) < Math.min(110, list.clientHeight * .2) ||
+      Math.abs(distance) < Math.abs(end.clientX - origin.start.clientX)) return;
+  const target = visibleCards[origin.index + Math.sign(distance)];
+  if (target) requestAnimationFrame(() => scrollList(target.offsetTop));
+}, { passive: true });
+list.addEventListener("touchcancel", () => {
+  swipe = null;
+  settleSwipe();
+}, { passive: true });
 list.addEventListener("scroll", trackPosition, { passive: true });
 
 // A fling can consume the next click. Keep stationary taps on the fixed
@@ -118,6 +140,7 @@ previous.addEventListener("click", () => scrollList(visibleCards[position - 1].o
 next.addEventListener("click", () => scrollList(visibleCards[position + 1].offsetTop));
 layout.addEventListener("click", () => {
   const overview = document.body.classList.toggle("overview");
+  window.setPoster?.(visibleCards[position]);
   layout.setAttribute("aria-pressed", String(overview));
   layout.setAttribute("aria-label", overview ? "切回竖屏浏览" : "游戏总览");
   if (visibleCards[position]) scrollList(visibleCards[position].offsetTop, false);

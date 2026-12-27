@@ -2,12 +2,15 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffaf1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100f23" media="(max-width: 720px)">
+  <meta name="theme-color" content="#fffaf1" media="(min-width: 721px)">
   <meta name="description" content="星光游戏屋。小朋友做的游戏，点开就能玩。">
   <title>星光游戏屋</title>
-  <link rel="stylesheet" href="style.css?v=feed1">
-  <script src="browse.js?v=feed3" defer></script>
+  <link rel="preload" as="image" href="assets/posters/wonder.webp" media="(max-width: 720px) and (orientation: portrait)" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=poster1">
+  <script src="posters.js?v=1" defer></script>
+  <script src="browse.js?v=poster1" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalog">跳到全部游戏</a>
@@ -20,6 +23,10 @@
       <a href="#catalog"><ruby>全<rt aria-hidden="true">quán</rt>部<rt aria-hidden="true">bù</rt>游<rt aria-hidden="true">yóu</rt>戏<rt aria-hidden="true">xì</rt></ruby> <span aria-hidden="true">↓</span></a>
     </nav>
     <div class="mobile-tools" hidden>
+      <button id="motion" type="button" hidden aria-label="暂停封面动效">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12" stroke-width="4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m8 5 11 7-11 7Z"/></svg>
+      </button>
       <button id="find-game" type="button" aria-label="找游戏" aria-controls="search" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
@@ -64,7 +71,7 @@
       </div>
 
       <ul class="site-grid" id="sites" aria-label="游戏列表">
-        <li data-category="puzzle" data-keywords="digit-adventure">
+        <li data-sheet="wonder" data-panel="left" data-effect="petals" data-category="puzzle" data-keywords="digit-adventure">
           <a class="site-card" href="https://youlinh.github.io/digit-adventure/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-digit-adventure digit-title">
             <div class="card-cover"><img src="assets/digit-adventure.webp" alt="" width="768" height="432"></div>
             <div class="card-copy">
@@ -75,7 +82,7 @@
             </div>
           </a>
         </li>
-        <li data-category="adventure" data-keywords="sky-sum-run 加法 变道 冲锋关">
+        <li data-sheet="wonder" data-panel="center" data-effect="dash" data-category="adventure" data-keywords="sky-sum-run 加法 变道 冲锋关">
           <a class="site-card" href="https://youlinh.github.io/sky-sum-run/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-sky-sum-run sky-sum-run-title">
             <div class="card-cover"><img src="assets/sky-sum-run.webp" alt="" width="768" height="432"></div>
             <div class="card-copy">
@@ -86,7 +93,7 @@
             </div>
           </a>
         </li>
-        <li data-category="relax" data-keywords="rainbow-munch-park 彩虹朋友 无限吞吃 喂食 游乐园 解压 35级 双人 同屏 PK AI 大胃王">
+        <li data-sheet="wonder" data-panel="right" data-effect="candy" data-category="relax" data-keywords="rainbow-munch-park 彩虹朋友 无限吞吃 喂食 游乐园 解压 35级 双人 同屏 PK AI 大胃王">
           <a class="site-card" href="https://youlinh.github.io/rainbow-munch-park/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-rainbow-munch-park rainbow-munch-park-title">
             <div class="card-cover"><img src="assets/rainbow-munch-park.webp" alt="" width="768" height="432"></div>
             <div class="card-copy">
@@ -97,7 +104,7 @@
             </div>
           </a>
         </li>
-        <li data-category="puzzle" data-keywords="pumpkin-night-escape 南瓜夜逃脱 逃脱游戏 消除 消消乐 大绿蛇 追击 迷宫 棒棒糖 冰冻 木锤 洗牌 18关">
+        <li data-sheet="chase" data-panel="left" data-effect="fireflies" data-category="puzzle" data-keywords="pumpkin-night-escape 南瓜夜逃脱 逃脱游戏 消除 消消乐 大绿蛇 追击 迷宫 棒棒糖 冰冻 木锤 洗牌 18关">
           <a class="site-card" href="https://youlinh.github.io/pumpkin-night-escape/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-pumpkin-night-escape pumpkin-night-escape-title">
             <div class="card-cover"><img src="assets/pumpkin-night-escape.webp" alt="" width="768" height="432"></div>
             <div class="card-copy">
@@ -108,7 +115,7 @@
             </div>
           </a>
         </li>
-        <li data-category="adventure" data-keywords="mist-rally Mist Rally wulingjichi 雾岭疾驰 摩托车 雨天 山地 越野 拉力赛 竞速 赛车 计时赛 第一人称 3D 幽灵车">
+        <li data-sheet="chase" data-panel="center" data-effect="rain" data-category="adventure" data-keywords="mist-rally Mist Rally wulingjichi 雾岭疾驰 摩托车 雨天 山地 越野 拉力赛 竞速 赛车 计时赛 第一人称 3D 幽灵车">
           <a class="site-card" href="https://youlinh.github.io/mist-rally/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-mist-rally mist-rally-title">
             <div class="card-cover"><img src="assets/mist-rally.webp" alt="" width="768" height="432"></div>
             <div class="card-copy">
@@ -119,7 +126,7 @@
             </div>
           </a>
         </li>
-        <li data-category="adventure" data-keywords="kraken-dash Kraken Dash nuhaiqihang 怒海奇航 海上跑酷 3D 无尽跑酷 海盗猴 章鱼 触手 鹦鹉 滑翔 冲浪 鲸鱼 宝石 换道 跳跃 翻滚">
+        <li data-sheet="chase" data-panel="right" data-effect="splash" data-category="adventure" data-keywords="kraken-dash Kraken Dash nuhaiqihang 怒海奇航 海上跑酷 3D 无尽跑酷 海盗猴 章鱼 触手 鹦鹉 滑翔 冲浪 鲸鱼 宝石 换道 跳跃 翻滚">
           <a class="site-card" href="https://youlinh.github.io/kraken-dash/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-kraken-dash kraken-dash-title">
             <div class="card-cover"><img src="assets/kraken-dash.webp" alt="" width="768" height="432"></div>
             <div class="card-copy">
@@ -130,7 +137,7 @@
             </div>
           </a>
         </li>
-        <li data-category="adventure" data-keywords="skyline-shift Skyline Shift 跑酷 3D 火车 列车 车顶 夕阳 换道 跳跃 滑铲 金币 磁铁 护盾">
+        <li data-sheet="legend" data-panel="left" data-effect="coins" data-category="adventure" data-keywords="skyline-shift Skyline Shift 跑酷 3D 火车 列车 车顶 夕阳 换道 跳跃 滑铲 金币 磁铁 护盾">
           <a class="site-card" href="https://youlinh.github.io/skyline-shift/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-skyline-shift skyline-shift-title">
             <div class="card-cover"><img src="assets/skyline-shift.webp" alt="" width="768" height="432"></div>
             <div class="card-copy">
@@ -141,7 +148,7 @@
             </div>
           </a>
         </li>
-        <li data-category="strategy" data-keywords="shenbi-maliang-3d-arena shenbi maliang shenbimaliang 神笔马良立体擂台 画画 手绘 自创角色 自创大招 选将 技能 3D 4v4 4对4">
+        <li data-sheet="legend" data-panel="center" data-effect="maple" data-category="strategy" data-keywords="shenbi-maliang-3d-arena shenbi maliang shenbimaliang 神笔马良立体擂台 画画 手绘 自创角色 自创大招 选将 技能 3D 4v4 4对4">
           <a class="site-card" href="https://youlinh.github.io/shenbi-maliang-3d-arena/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-shenbi-maliang-3d-arena shenbi-maliang-3d-arena-title">
             <div class="card-cover"><img src="assets/shenbi-maliang-3d-arena.webp" alt="" loading="lazy" width="768" height="432"></div>
             <div class="card-copy">
@@ -152,7 +159,7 @@
             </div>
           </a>
         </li>
-        <li data-category="puzzle" data-keywords="qinglong-puzzle">
+        <li data-sheet="legend" data-panel="right" data-effect="jade" data-category="puzzle" data-keywords="qinglong-puzzle">
           <a class="site-card" href="https://youlinh.github.io/qinglong-puzzle/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-qinglong-puzzle qinglong-title">
             <div class="card-cover"><img src="assets/qinglong-puzzle.webp" alt="" width="768" height="432"></div>
             <div class="card-copy">
@@ -163,7 +170,7 @@
             </div>
           </a>
         </li>
-        <li data-category="adventure" data-keywords="command-lake 湖区 动物机甲 生存">
+        <li data-sheet="wild" data-panel="left" data-effect="meadow" data-category="adventure" data-keywords="command-lake 湖区 动物机甲 生存">
           <a class="site-card" href="https://youlinh.github.io/command-lake/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-command-lake command-lake-title">
             <div class="card-cover"><img src="assets/command-lake.webp" alt="" width="1280" height="800"></div>
             <div class="card-copy">
@@ -174,7 +181,7 @@
             </div>
           </a>
         </li>
-        <li data-category="strategy" data-keywords="stick-giants 火柴人巨像之战 采矿 招兵 战役 599 任务 战巨人 四人同屏 2v2 AI 镰刀首领">
+        <li data-sheet="wild" data-panel="center" data-effect="embers" data-category="strategy" data-keywords="stick-giants 火柴人巨像之战 采矿 招兵 战役 599 任务 战巨人 四人同屏 2v2 AI 镰刀首领">
           <a class="site-card" href="https://youlinh.github.io/stick-giants/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-stick-giants stick-giants-title">
             <div class="card-cover"><img src="assets/stick-giants.webp" alt="" loading="lazy" width="768" height="432"></div>
             <div class="card-copy">
@@ -185,7 +192,7 @@
             </div>
           </a>
         </li>
-        <li data-category="strategy" data-keywords="epoch-war 宇宙 采矿 招兵 重生 关卡 盲盒 恐龙骑兵 元素宇宙">
+        <li data-sheet="wild" data-panel="right" data-effect="comets" data-category="strategy" data-keywords="epoch-war 宇宙 采矿 招兵 重生 关卡 盲盒 恐龙骑兵 元素宇宙">
           <a class="site-card" href="https://youlinh.github.io/epoch-war/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-epoch-war epoch-war-title">
             <div class="card-cover"><img src="assets/epoch-war.webp" alt="" loading="lazy" width="768" height="432"></div>
             <div class="card-copy">
@@ -196,7 +203,7 @@
             </div>
           </a>
         </li>
-        <li data-category="strategy" data-keywords="statue-guardians-3d">
+        <li data-sheet="guard" data-panel="left" data-effect="frost" data-category="strategy" data-keywords="statue-guardians-3d">
           <a class="site-card" href="https://youlinh.github.io/statue-guardians-3d/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-statue-guardians-3d statue-title">
             <div class="card-cover"><img src="assets/statue-guardians-3d.webp" alt="" loading="lazy" width="768" height="432"></div>
             <div class="card-copy">
@@ -207,7 +214,7 @@
             </div>
           </a>
         </li>
-        <li data-category="strategy" data-keywords="astral-armor 卡牌 合成 闯关 巨人 格斗">
+        <li data-sheet="guard" data-panel="center" data-effect="plasma" data-category="strategy" data-keywords="astral-armor 卡牌 合成 闯关 巨人 格斗">
           <a class="site-card" href="https://youlinh.github.io/astral-armor/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-astral-armor astral-title">
             <div class="card-cover"><img src="astral-armor/art/hero.webp" alt="" loading="lazy" width="1536" height="1024"></div>
             <div class="card-copy">
@@ -218,7 +225,7 @@
             </div>
           </a>
         </li>
-        <li data-category="adventure" data-keywords="fireteam-coop 射击同玩 空降 AI 小队">
+        <li data-sheet="guard" data-panel="right" data-effect="dust" data-category="adventure" data-keywords="fireteam-coop 射击同玩 空降 AI 小队">
           <a class="site-card" href="https://youlinh.github.io/fireteam-coop/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-fireteam-coop fireteam-title">
             <div class="card-cover"><img src="assets/fireteam-coop.webp" alt="" loading="lazy" width="768" height="432"></div>
             <div class="card-copy">
@@ -229,7 +236,7 @@
             </div>
           </a>
         </li>
-        <li data-category="adventure" data-keywords="exfil-frontline">
+        <li data-sheet="front" data-panel="left" data-effect="flare" data-category="adventure" data-keywords="exfil-frontline">
           <a class="site-card" href="https://youlinh.github.io/exfil-frontline/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-exfil-frontline exfil-title">
             <div class="card-cover"><img src="assets/exfil-frontline.webp" alt="" loading="lazy" width="768" height="432"></div>
             <div class="card-copy">
@@ -240,7 +247,7 @@
             </div>
           </a>
         </li>
-        <li data-category="adventure" data-keywords="core-frontier">
+        <li data-sheet="front" data-panel="center" data-effect="pixels" data-category="adventure" data-keywords="core-frontier">
           <a class="site-card" href="https://youlinh.github.io/core-frontier/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-core-frontier core-title">
             <div class="card-cover"><img src="assets/core-frontier.webp" alt="" loading="lazy" width="768" height="432"></div>
             <div class="card-copy">
@@ -251,7 +258,7 @@
             </div>
           </a>
         </li>
-        <li data-category="strategy" data-keywords="oh-attack">
+        <li data-sheet="front" data-panel="right" data-effect="confetti" data-category="strategy" data-keywords="oh-attack">
           <a class="site-card" href="https://youlinh.github.io/oh-attack/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-oh-attack oh-title">
             <div class="card-cover"><img src="assets/oh-attack.webp" alt="" loading="lazy" width="768" height="432"></div>
             <div class="card-copy">
