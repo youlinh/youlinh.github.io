@@ -2,6 +2,7 @@
    either a single scene or one half of a two-row sheet. */
 .desktop [data-effect=petals] { --wide: url(assets/wide/treasure.webp); --row-height: 100%; --row-y: 0%; --focus-y: 36%; }
 .desktop [data-effect=rain] { --wide: url(assets/wide/rally.webp); --row-height: 100%; --row-y: 0%; --focus-y: 36%; }
+.desktop [data-effect=coast] { --wide: url(assets/wide/coast-slide.webp); --row-height: 100%; --row-y: 0%; --focus-y: 42%; }
 .desktop :is([data-effect=dash], [data-effect=candy]) { --wide: url(assets/wide/sky-park.webp); }
 .desktop :is([data-effect=fireflies], [data-effect=splash]) { --wide: url(assets/wide/escape-sea.webp); }
 .desktop :is([data-effect=coins], [data-effect=maple]) { --wide: url(assets/wide/rail-ink.webp); }
