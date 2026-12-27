@@ -1,7 +1,6 @@
 // One silent foreground shared by the active poster. All positions are
 // derived from elapsed time, so a slow device never has to catch up on frames.
 (() => {
-  const mobile = matchMedia("(max-width: 720px), (pointer: coarse) and (max-width: 960px) and (max-height: 500px)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const toggle = document.querySelector("#motion");
   const canvas = document.createElement("canvas");
@@ -170,11 +169,12 @@
   function sync() {
     cancelAnimationFrame(frame);
     last = 0;
-    const visible = card && mobile.matches && !document.body.classList.contains("overview");
+    const visible = card && !document.body.classList.contains("overview");
     const playing = visible && !paused && !document.hidden;
     toggle.hidden = !visible;
     toggle.dataset.paused = String(paused);
     toggle.setAttribute("aria-label", paused ? "播放封面动效" : "暂停封面动效");
+    toggle.title = toggle.getAttribute("aria-label");
     card?.classList.toggle("in-view", Boolean(visible));
     card?.classList.toggle("moving", Boolean(playing));
     if (!visible) {
@@ -184,7 +184,7 @@
     const cover = card.querySelector(".card-cover");
     if (playing && ctx) {
       if (canvas.parentElement !== cover) cover.append(canvas);
-      const ratio = Math.min(devicePixelRatio, 1.5);
+      const ratio = Math.min(devicePixelRatio, 1.5, 1600 / Math.max(cover.clientWidth, 1));
       width = cover.clientWidth;
       height = cover.clientHeight;
       scale = Math.min(1.3, Math.max(.8, width / 390));

@@ -28,7 +28,9 @@ rt {
   padding-inline: .12em;
 }
 
-.wrapper { width: min(1240px, calc(100% - 80px)); margin-inline: auto; }
+.wrapper { width: 100%; margin-inline: auto; }
+.brand-title { font: inherit; display: flex; margin: 0; }
+.search svg, .search kbd, #fullscreen, #shelf { display: none; }
 .sr-only, .skip:not(:focus) {
   position: absolute;
   width: 1px;
@@ -41,74 +43,9 @@ rt {
 .topbar { min-height: 79px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 800; }
 .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--purple); color: var(--yellow); font-size: 24px; }
-.topbar nav a { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 13px; border: 1px solid var(--border); border-radius: 12px; font-weight: 700; }
-.topbar nav a:hover, .footer a:hover { color: var(--purple-dark); background: var(--lavender); }
-
-.hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: clamp(22px, 4vw, 62px);
-  min-height: 390px;
-  padding: clamp(28px, 4.4vw, 60px);
-  overflow: hidden;
-  border: 1px solid #ded0fc;
-  border-radius: 26px;
-  background: #eee6ff;
-}
-.hero::before, .hero::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
-.hero::before {
-  width: min(55vw, 590px);
-  aspect-ratio: 1;
-  top: -60%;
-  right: -10%;
-  border: clamp(25px, 5vw, 72px) solid #e0d1ff;
-  border-radius: 50%;
-}
-.hero::after {
-  width: 145px;
-  height: 145px;
-  right: 40%;
-  bottom: -79px;
-  border-radius: 50%;
-  background: #ffdc88;
-}
-.hero h1 { margin: 0; font-size: clamp(38px, 5.2vw, 73px); line-height: 1.14; letter-spacing: -.05em; font-weight: 850; }
-.hero h1 span { display: block; color: var(--purple); }
-.hero h1 rt { font-size: .43em; }
-.hero-copy p { margin: 16px 0 22px; color: #494262; font-size: clamp(16px, 1.52vw, 21px); line-height: 1.65; }
-.hero-button, .play, .empty button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 46px; padding: 0 16px; border-radius: 12px; background: var(--purple); color: white; font-size: 16px; font-weight: 750; }
-.hero-button:hover, .site-card:hover .play, .empty button:hover { background: var(--purple-dark); }
-.hero-button { min-height: 52px; padding-inline: 20px; }
-.hero-button span { color: var(--yellow); font-size: 22px; }
-.hero-preview {
-  display: block;
-  position: relative;
-  transform: rotate(2deg);
-  overflow: hidden;
-  border: 6px solid white;
-  border-radius: 23px;
-  background: #ddebd1;
-  box-shadow: 10px 12px 0 #752dd828;
-  transition: transform .2s ease;
-}
-.hero-preview:hover { transform: rotate(0); }
-.hero-preview img { display: block; width: 100%; height: auto; }
-.preview-caption {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  position: absolute;
-  right: 7px;
-  bottom: 7px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: #252145;
-  color: white;
-  font-weight: 750;
-}
+.footer a:hover { color: var(--purple-dark); background: var(--lavender); }
+.play, .empty button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 46px; padding: 0 16px; border-radius: 12px; background: var(--purple); color: white; font-size: 16px; font-weight: 750; }
+.site-card:hover .play, .empty button:hover { background: var(--purple-dark); }
 
 .catalog { padding-top: 35px; scroll-margin-top: 16px; }
 .catalog-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
@@ -178,7 +115,7 @@ rt {
   .topbar { z-index: 4; min-height: var(--head); padding: 0 var(--side); gap: 6px; }
   .brand { font-size: clamp(18px, 5vw, 22px); gap: 8px; white-space: nowrap; }
   .brand-mark { width: 34px; height: 34px; box-shadow: inset 0 1px 1px #ffffff4d; }
-  .topbar nav, .hero, .footer, .catalog h2 { display: none; }
+  .footer, .catalog h2 { display: none; }
   .mobile-tools, .feed-bar { display: flex; align-items: center; gap: 8px; }
   .mobile-tools button, .feed-bar button {
     display: grid;

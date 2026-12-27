@@ -14,6 +14,14 @@ const current = document.querySelector("#current-game");
 const total = document.querySelector("#total-games");
 const hint = document.querySelector(".swipe-hint");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const shelf = document.querySelector("#shelf");
+const thumbnails = shelf.querySelector(".thumbnails");
+const fullScreen = document.querySelector("#fullscreen");
+const desktop = () => !phone.matches;
+const overview = () => document.body.classList.contains("overview");
+const searchPlaceholder = search.placeholder;
+const showingSlides = () => desktop() && !overview() && visibleCards.length > 0;
+const choices = new Map();
 let category = "all";
 let visibleCards = [];
 let position = 0;
@@ -33,6 +41,45 @@ const catalog = cards.map((card) => {
   };
 });
 
+function buildShelf() {
+  if (choices.size) return;
+  for (const card of cards) {
+    const title = card.querySelector("h3").cloneNode(true);
+    title.removeAttribute("id");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "game-choice";
+    button.dataset.effect = card.dataset.effect;
+    button.setAttribute("aria-controls", "sites");
+    button.append(title);
+    button.addEventListener("click", () => setPosition(visibleCards.indexOf(card)));
+    choices.set(card, button);
+    thumbnails.append(button);
+  }
+}
+
+function updateShelf() {
+  if (desktop()) buildShelf();
+  shelf.hidden = !showingSlides() || visibleCards.length < 2;
+  for (const [card, choice] of choices) choice.hidden = card.hidden;
+}
+
+function focusThumbnail() {
+  if (shelf.hidden) return;
+  const selected = choices.get(visibleCards[position]);
+  for (const choice of choices.values()) {
+    choice.setAttribute("aria-pressed", String(choice === selected));
+    choice.tabIndex = choice === selected ? 0 : -1;
+  }
+  if (!selected) return;
+  const padding = 7;
+  const left = selected.offsetLeft - padding;
+  const right = selected.offsetLeft + selected.offsetWidth + padding - thumbnails.clientWidth;
+  const target = Math.min(left, Math.max(right, thumbnails.scrollLeft));
+  // Repeated keys and viewport changes must not queue competing scrolls.
+  if (Math.abs(target - thumbnails.scrollLeft) > 1) thumbnails.scrollLeft = target;
+}
+
 function updateResults() {
   const query = normalize(search.value).trim().split(/\s+/).filter(Boolean);
   visibleCards = [];
@@ -49,12 +96,16 @@ function updateResults() {
   list.hidden = !empty.hidden;
   feedBar.hidden = visibleCards.length < 2;
   list.scrollTop = 0;
+  thumbnails.scrollLeft = 0;
+  updateShelf();
   setPosition(0);
 }
 
 function setPosition(index) {
+  if (index < 0 || (visibleCards.length && index >= visibleCards.length)) return;
   position = index;
   window.setPoster?.(visibleCards[position]);
+  focusThumbnail();
   current.textContent = position + 1;
   previous.disabled = position === 0;
   next.disabled = position + 1 >= visibleCards.length;
@@ -62,7 +113,7 @@ function setPosition(index) {
 }
 
 function trackPosition() {
-  if (document.body.classList.contains("overview") || !visibleCards.length || !list.clientHeight) return;
+  if (desktop() || overview() || !visibleCards.length || !list.clientHeight) return;
   const middle = list.scrollTop + list.clientHeight / 2;
   const index = visibleCards.findIndex(card => card.offsetTop + card.offsetHeight > middle);
   if (index !== -1 && index !== position) setPosition(index);
@@ -92,6 +143,7 @@ function settleSwipe() {
 }
 
 list.addEventListener("touchstart", event => {
+  if (desktop()) return;
   clearTimeout(snapTimer);
   snapTimer = undefined;
   const card = visibleCards[position];
@@ -100,6 +152,7 @@ list.addEventListener("touchstart", event => {
     ? { start: event.touches[0], index: position } : null;
 }, { passive: true });
 list.addEventListener("touchend", event => {
+  if (desktop()) return;
   const origin = swipe;
   swipe = null;
   settleSwipe();
@@ -114,6 +167,7 @@ list.addEventListener("touchend", event => {
   if (target) requestAnimationFrame(() => scrollList(target.offsetTop));
 }, { passive: true });
 list.addEventListener("touchcancel", () => {
+  if (desktop()) return;
   swipe = null;
   settleSwipe();
 }, { passive: true });
@@ -135,16 +189,129 @@ for (const button of document.querySelectorAll(".mobile-tools button, .filters b
   });
 }
 
-document.querySelector(".brand").addEventListener("click", () => { list.scrollTop = 0; });
-previous.addEventListener("click", () => scrollList(visibleCards[position - 1].offsetTop));
-next.addEventListener("click", () => scrollList(visibleCards[position + 1].offsetTop));
-layout.addEventListener("click", () => {
-  const overview = document.body.classList.toggle("overview");
+function changeGame(delta) {
+  const index = position + delta;
+  if (!visibleCards[index]) return;
+  if (desktop()) setPosition(index);
+  else scrollList(visibleCards[index].offsetTop);
+}
+
+function syncLayout() {
+  document.body.classList.toggle("desktop", desktop());
+  search.placeholder = desktop() ? "搜索游戏" : searchPlaceholder;
+  const label = overview() ? (desktop() ? "返回全屏封面" : "切回竖屏浏览") : "游戏总览";
+  layout.setAttribute("aria-pressed", String(overview()));
+  layout.setAttribute("aria-label", label);
+  layout.title = label;
+  updateShelf();
   window.setPoster?.(visibleCards[position]);
-  layout.setAttribute("aria-pressed", String(overview));
-  layout.setAttribute("aria-label", overview ? "切回竖屏浏览" : "游戏总览");
-  if (visibleCards[position]) scrollList(visibleCards[position].offsetTop, false);
+  focusThumbnail();
+  if (visibleCards[position] && !showingSlides()) {
+    const offset = overview() ? visibleCards[0].offsetTop : 0;
+    scrollList(visibleCards[position].offsetTop - offset, false);
+  }
+}
+
+function toggleOverview() {
+  document.body.classList.toggle("overview");
+  syncLayout();
+  if (desktop()) {
+    if (overview()) layout.focus({ preventScroll: true });
+    else visibleCards[position]?.querySelector("a").focus({ preventScroll: true });
+  }
+}
+
+document.querySelector(".brand").addEventListener("click", () => {
+  list.scrollTop = 0;
+  if (desktop()) {
+    search.value = "";
+    document.body.classList.remove("overview");
+    selectCategory("all");
+    syncLayout();
+  }
 });
+previous.addEventListener("click", () => changeGame(-1));
+next.addEventListener("click", () => changeGame(1));
+layout.addEventListener("click", toggleOverview);
+document.querySelector("#show-all").addEventListener("click", toggleOverview);
+phone.addEventListener("change", () => {
+  if (phone.matches && search.value) {
+    document.body.classList.add("searching");
+    findGame.setAttribute("aria-expanded", "true");
+  }
+  syncLayout();
+});
+window.addEventListener("resize", focusThumbnail);
+
+function fullscreenLabel() {
+  const on = Boolean(document.fullscreenElement);
+  fullScreen.setAttribute("aria-pressed", String(on));
+  fullScreen.title = on ? "退出全屏" : "全屏展示";
+  fullScreen.setAttribute("aria-label", fullScreen.title);
+}
+fullScreen.hidden = !document.fullscreenEnabled;
+fullScreen.addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    fullScreen.hidden = true;
+  }
+});
+document.addEventListener("fullscreenchange", fullscreenLabel);
+fullscreenLabel();
+
+document.addEventListener("keydown", event => {
+  if (!desktop() || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.target === search) {
+    if (event.key === "Escape" && !search.value) search.blur();
+    if (event.key === "Enter" && visibleCards.length) {
+      event.preventDefault();
+      visibleCards[position].querySelector("a").click();
+    }
+    return;
+  }
+  if (event.key === "/") {
+    event.preventDefault();
+    search.focus();
+    search.select();
+  } else if (event.key === "Escape" && overview()) {
+    toggleOverview();
+  } else if (showingSlides() && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+    event.preventDefault();
+    const choiceFocused = thumbnails.contains(event.target);
+    const gameFocused = list.contains(event.target);
+    if (event.key === "Home" || event.key === "End") setPosition(event.key === "Home" ? 0 : visibleCards.length - 1);
+    else changeGame(event.key === "ArrowRight" ? 1 : -1);
+    if (choiceFocused) choices.get(visibleCards[position]).focus({ preventScroll: true });
+    if (gameFocused) visibleCards[position].querySelector("a").focus({ preventScroll: true });
+  } else if (showingSlides() && event.key === "Enter" &&
+      (event.target === document.body || event.target === choices.get(visibleCards[position]))) {
+    event.preventDefault();
+    visibleCards[position].querySelector("a").click();
+  }
+});
+
+// The trackpad can scroll the strip natively. A vertical mouse wheel over
+// the main poster changes one game at a time, leaving browser zoom alone.
+let wheelTime = 0;
+let wheelDelta = 0;
+list.addEventListener("wheel", event => {
+  if (!showingSlides() || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  const now = performance.now();
+  if (now - wheelTime < 420) return;
+  wheelDelta += event.deltaY * (event.deltaMode ? 40 : 1);
+  if (Math.abs(wheelDelta) >= 60) {
+    changeGame(Math.sign(wheelDelta));
+    wheelTime = now;
+    wheelDelta = 0;
+  }
+}, { passive: true });
+thumbnails.addEventListener("wheel", event => {
+  if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+  event.preventDefault();
+  thumbnails.scrollLeft += event.deltaY * (event.deltaMode ? 40 : 1);
+}, { passive: false });
 
 findGame.addEventListener("click", () => {
   const open = document.body.classList.toggle("searching");
@@ -185,6 +352,7 @@ document.querySelector("#clear-filters").addEventListener("click", () => {
   else findGame.focus();
 });
 
+search.placeholder = desktop() ? "搜索游戏" : searchPlaceholder;
 updateResults();
 filters.hidden = false;
 document.querySelector("#search").hidden = false;
