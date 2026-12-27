@@ -17,6 +17,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let category = "all";
 let visibleCards = [];
 let position = 0;
+let snapTimer;
 
 function normalize(text) {
   return text.normalize("NFKC").toLowerCase();
@@ -63,26 +64,46 @@ function trackPosition() {
   const middle = list.scrollTop + list.clientHeight / 2;
   const index = visibleCards.findIndex(card => card.offsetTop + card.offsetHeight > middle);
   if (index !== -1 && index !== position) setPosition(index);
+  if (snapTimer) settleSwipe();
 }
 
-function showCard(index, smooth = false) {
-  const card = visibleCards[index];
-  if (!card) return;
+function scrollList(top, smooth = true) {
   list.scrollTo({
-    top: card.offsetTop,
+    top,
     behavior: smooth && !reduceMotion.matches ? "smooth" : "instant",
   });
 }
 
+// A touch can end without a native snap. Wait out momentum before aligning,
+// and keep the full scroll range available for cards taller than the screen.
+function settleSwipe() {
+  clearTimeout(snapTimer);
+  snapTimer = setTimeout(() => {
+    snapTimer = undefined;
+    const card = visibleCards[position];
+    if (!card || document.body.classList.contains("overview")) return;
+    const start = card.offsetTop;
+    const end = start + Math.max(0, card.offsetHeight - list.clientHeight);
+    const top = Math.max(start, Math.min(list.scrollTop, end));
+    if (Math.abs(top - list.scrollTop) > 1) scrollList(top);
+  }, 150);
+}
+
+list.addEventListener("touchstart", () => {
+  clearTimeout(snapTimer);
+  snapTimer = undefined;
+}, { passive: true });
+list.addEventListener("touchend", settleSwipe, { passive: true });
+list.addEventListener("touchcancel", settleSwipe, { passive: true });
 list.addEventListener("scroll", trackPosition, { passive: true });
 document.querySelector(".brand").addEventListener("click", () => { list.scrollTop = 0; });
-previous.addEventListener("click", () => showCard(position - 1, true));
-next.addEventListener("click", () => showCard(position + 1, true));
+previous.addEventListener("click", () => scrollList(visibleCards[position - 1].offsetTop));
+next.addEventListener("click", () => scrollList(visibleCards[position + 1].offsetTop));
 layout.addEventListener("click", () => {
   const overview = document.body.classList.toggle("overview");
   layout.setAttribute("aria-pressed", String(overview));
   layout.setAttribute("aria-label", overview ? "切回竖屏浏览" : "游戏总览");
-  showCard(position);
+  if (visibleCards[position]) scrollList(visibleCards[position].offsetTop, false);
 });
 
 findGame.addEventListener("click", () => {
