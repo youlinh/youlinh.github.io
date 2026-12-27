@@ -4,7 +4,19 @@ const buttons = [...filters.querySelectorAll("button")];
 const search = document.querySelector("#site-search");
 const count = document.querySelector("#game-count");
 const empty = document.querySelector("#empty");
+const list = document.querySelector("#sites");
+const findGame = document.querySelector("#find-game");
+const layout = document.querySelector("#layout");
+const feedBar = document.querySelector(".feed-bar");
+const previous = document.querySelector("#previous-game");
+const next = document.querySelector("#next-game");
+const current = document.querySelector("#current-game");
+const total = document.querySelector("#total-games");
+const hint = document.querySelector(".swipe-hint");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let category = "all";
+let visibleCards = [];
+let position = 0;
 
 function normalize(text) {
   return text.normalize("NFKC").toLowerCase();
@@ -21,18 +33,69 @@ const catalog = cards.map((card) => {
 
 function updateResults() {
   const query = normalize(search.value).trim().split(/\s+/).filter(Boolean);
-  let visible = 0;
+  visibleCards = [];
 
   for (const { card, content } of catalog) {
     const matchesCategory = category === "all" || card.dataset.category === category;
     const matchesQuery = query.every((word) => content.includes(word));
     card.hidden = !(matchesCategory && matchesQuery);
-    visible += Number(!card.hidden);
+    if (!card.hidden) visibleCards.push(card);
   }
 
-  count.textContent = visible;
-  empty.hidden = visible !== 0;
+  count.textContent = total.textContent = visibleCards.length;
+  empty.hidden = visibleCards.length !== 0;
+  list.hidden = !empty.hidden;
+  feedBar.hidden = visibleCards.length < 2;
+  list.scrollTop = 0;
+  setPosition(0);
 }
+
+function setPosition(index) {
+  position = index;
+  current.textContent = position + 1;
+  previous.disabled = position === 0;
+  next.disabled = position + 1 >= visibleCards.length;
+  hint.hidden = next.disabled;
+}
+
+function trackPosition() {
+  if (document.body.classList.contains("overview") || !visibleCards.length || !list.clientHeight) return;
+  const middle = list.scrollTop + list.clientHeight / 2;
+  const index = visibleCards.findIndex(card => card.offsetTop + card.offsetHeight > middle);
+  if (index !== -1 && index !== position) setPosition(index);
+}
+
+function showCard(index, smooth = false) {
+  const card = visibleCards[index];
+  if (!card) return;
+  list.scrollTo({
+    top: card.offsetTop,
+    behavior: smooth && !reduceMotion.matches ? "smooth" : "instant",
+  });
+}
+
+list.addEventListener("scroll", trackPosition, { passive: true });
+document.querySelector(".brand").addEventListener("click", () => { list.scrollTop = 0; });
+previous.addEventListener("click", () => showCard(position - 1, true));
+next.addEventListener("click", () => showCard(position + 1, true));
+layout.addEventListener("click", () => {
+  const overview = document.body.classList.toggle("overview");
+  layout.setAttribute("aria-pressed", String(overview));
+  layout.setAttribute("aria-label", overview ? "切回竖屏浏览" : "游戏总览");
+  showCard(position);
+});
+
+findGame.addEventListener("click", () => {
+  const open = document.body.classList.toggle("searching");
+  findGame.setAttribute("aria-expanded", String(open));
+  findGame.setAttribute("aria-label", open ? "关闭搜索" : "找游戏");
+  if (open) {
+    search.focus();
+  } else if (search.value) {
+    search.value = "";
+    updateResults();
+  }
+});
 
 function selectCategory(value) {
   category = value;
@@ -43,15 +106,25 @@ function selectCategory(value) {
 }
 
 for (const button of buttons) {
-  button.addEventListener("click", () => selectCategory(button.dataset.filter));
+  button.addEventListener("click", () => {
+    selectCategory(button.dataset.filter);
+    if (filters.scrollWidth > filters.clientWidth) {
+      button.scrollIntoView({ block: "nearest", inline: "center" });
+    }
+  });
 }
 search.addEventListener("input", updateResults);
+search.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.isComposing && findGame.offsetWidth) search.blur();
+});
 document.querySelector("#clear-filters").addEventListener("click", () => {
   search.value = "";
   selectCategory("all");
-  search.focus();
+  if (search.offsetWidth) search.focus();
+  else findGame.focus();
 });
 
 updateResults();
 filters.hidden = false;
 document.querySelector("#search").hidden = false;
+document.querySelector(".mobile-tools").hidden = false;

@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#fffaf1">
   <meta name="description" content="星光游戏屋。小朋友做的游戏，点开就能玩。">
   <title>星光游戏屋</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="browse.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=feed1">
+  <script src="browse.js?v=feed1" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalog">跳到全部游戏</a>
@@ -19,6 +19,16 @@
     <nav aria-label="主导航">
       <a href="#catalog"><ruby>全<rt aria-hidden="true">quán</rt>部<rt aria-hidden="true">bù</rt>游<rt aria-hidden="true">yóu</rt>戏<rt aria-hidden="true">xì</rt></ruby> <span aria-hidden="true">↓</span></a>
     </nav>
+    <div class="mobile-tools" hidden>
+      <button id="find-game" type="button" aria-label="找游戏" aria-controls="search" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+      <button id="layout" type="button" aria-label="游戏总览" aria-controls="sites" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12M6 22h12"/><rect x="3" y="6" width="18" height="12" rx="2"/></svg>
+      </button>
+    </div>
   </header>
 
   <main class="wrapper">
@@ -47,13 +57,13 @@
       </div>
       <div class="filters" id="filters" role="group" aria-label="游戏分类" hidden>
         <button type="button" data-filter="all" aria-pressed="true"><ruby>全<rt aria-hidden="true">quán</rt>部<rt aria-hidden="true">bù</rt></ruby></button>
-        <button type="button" data-filter="puzzle" aria-pressed="false"><ruby>动<rt aria-hidden="true">dòng</rt>脑<rt aria-hidden="true">nǎo</rt>闯<rt aria-hidden="true">chuǎng</rt>关<rt aria-hidden="true">guān</rt></ruby></button>
-        <button type="button" data-filter="adventure" aria-pressed="false"><ruby>动<rt aria-hidden="true">dòng</rt>作<rt aria-hidden="true">zuò</rt>冒<rt aria-hidden="true">mào</rt>险<rt aria-hidden="true">xiǎn</rt></ruby></button>
-        <button type="button" data-filter="strategy" aria-pressed="false"><ruby>带<rt aria-hidden="true">dài</rt>队<rt aria-hidden="true">duì</rt>作<rt aria-hidden="true">zuò</rt>战<rt aria-hidden="true">zhàn</rt></ruby></button>
-        <button type="button" data-filter="relax" aria-pressed="false"><ruby>休<rt aria-hidden="true">xiū</rt>闲<rt aria-hidden="true">xián</rt>解<rt aria-hidden="true">jiě</rt>压<rt aria-hidden="true">yā</rt></ruby></button>
+        <button type="button" data-filter="puzzle" aria-label="动脑闯关" aria-pressed="false"><ruby>动<rt aria-hidden="true">dòng</rt>脑<rt aria-hidden="true">nǎo</rt></ruby><ruby class="expanded">闯<rt aria-hidden="true">chuǎng</rt>关<rt aria-hidden="true">guān</rt></ruby></button>
+        <button type="button" data-filter="adventure" aria-label="动作冒险" aria-pressed="false"><ruby class="expanded">动<rt aria-hidden="true">dòng</rt>作<rt aria-hidden="true">zuò</rt></ruby><ruby>冒<rt aria-hidden="true">mào</rt>险<rt aria-hidden="true">xiǎn</rt></ruby></button>
+        <button type="button" data-filter="strategy" aria-label="带队作战" aria-pressed="false"><ruby class="expanded">带<rt aria-hidden="true">dài</rt>队<rt aria-hidden="true">duì</rt></ruby><ruby>作<rt aria-hidden="true">zuò</rt>战<rt aria-hidden="true">zhàn</rt></ruby></button>
+        <button type="button" data-filter="relax" aria-label="休闲解压" aria-pressed="false"><ruby>休<rt aria-hidden="true">xiū</rt>闲<rt aria-hidden="true">xián</rt></ruby><ruby class="expanded">解<rt aria-hidden="true">jiě</rt>压<rt aria-hidden="true">yā</rt></ruby></button>
       </div>
 
-      <ul class="site-grid" id="sites">
+      <ul class="site-grid" id="sites" aria-label="游戏列表">
         <li data-category="puzzle" data-keywords="digit-adventure">
           <a class="site-card" href="https://youlinh.github.io/digit-adventure/" target="_blank" rel="noopener noreferrer" aria-labelledby="play-digit-adventure digit-title">
             <div class="card-cover"><img src="assets/digit-adventure.webp" alt="" width="768" height="432"></div>
@@ -253,6 +263,19 @@
           </a>
         </li>
       </ul>
+      <div class="feed-bar" hidden>
+        <span class="swipe-hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 17 6-6 6 6M6 10l6-6 6 6"/></svg>
+          <ruby>上<rt aria-hidden="true">shàng</rt>滑<rt aria-hidden="true">huá</rt>换<rt aria-hidden="true">huàn</rt>游<rt aria-hidden="true">yóu</rt>戏<rt aria-hidden="true">xì</rt></ruby>
+        </span>
+        <button type="button" id="previous-game" aria-label="上一款游戏" aria-controls="sites">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+        </button>
+        <span class="position"><b id="current-game">1</b> / <span id="total-games"></span></span>
+        <button type="button" id="next-game" aria-label="下一款游戏" aria-controls="sites">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
       <div class="empty" id="empty" hidden>
         <p><ruby>没<rt aria-hidden="true">méi</rt>找<rt aria-hidden="true">zhǎo</rt>到<rt aria-hidden="true">dào</rt>这<rt aria-hidden="true">zhè</rt>个<rt aria-hidden="true">ge</rt>游<rt aria-hidden="true">yóu</rt>戏<rt aria-hidden="true">xì</rt></ruby>。<ruby>换<rt aria-hidden="true">huàn</rt>个<rt aria-hidden="true">ge</rt>名<rt aria-hidden="true">míng</rt>字<rt aria-hidden="true">zi</rt>试<rt aria-hidden="true">shì</rt>试<rt aria-hidden="true">shi</rt></ruby>？</p>
         <button type="button" id="clear-filters"><ruby>看<rt aria-hidden="true">kàn</rt>看<rt aria-hidden="true">kan</rt>全<rt aria-hidden="true">quán</rt>部<rt aria-hidden="true">bù</rt>游<rt aria-hidden="true">yóu</rt>戏<rt aria-hidden="true">xì</rt></ruby></button>
